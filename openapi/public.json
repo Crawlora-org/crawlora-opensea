@@ -1,0 +1,4297 @@
+{
+  "basePath": "/api/v1",
+  "definitions": {
+    "app.Response": {
+      "description": "The Response struct is used for wrapping the API response with a code, message, and data.",
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "description": "Data is the response data (can be any object or null)\n@example {\"id\": 1, \"name\": \"John Doe\"}"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
+    "opensea.Account": {
+      "properties": {
+        "address": {
+          "example": "0x46efbaedc92067e6d60e84ed6395099723252496",
+          "type": "string"
+        },
+        "display_name": {
+          "example": "gordongoner",
+          "type": "string"
+        },
+        "image_url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "opensea.ActivityEvent": {
+      "properties": {
+        "chain": {
+          "type": "string"
+        },
+        "collection_name": {
+          "type": "string"
+        },
+        "collection_slug": {
+          "example": "boredapeyachtclub",
+          "type": "string"
+        },
+        "contract_address": {
+          "type": "string"
+        },
+        "event_time": {
+          "example": "2026-08-30T08:38:47.235Z",
+          "type": "string"
+        },
+        "from": {
+          "$ref": "#/definitions/opensea.Account"
+        },
+        "id": {
+          "type": "string"
+        },
+        "item_image_url": {
+          "type": "string"
+        },
+        "item_name": {
+          "type": "string"
+        },
+        "marketplace": {
+          "example": "opensea",
+          "type": "string"
+        },
+        "price": {
+          "$ref": "#/definitions/opensea.Price"
+        },
+        "quantity": {
+          "example": "1",
+          "type": "string"
+        },
+        "sale_type": {
+          "type": "string"
+        },
+        "to": {
+          "$ref": "#/definitions/opensea.Account"
+        },
+        "token_id": {
+          "example": "3766",
+          "type": "string"
+        },
+        "transaction_hash": {
+          "type": "string"
+        },
+        "type": {
+          "example": "Sale",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "opensea.ActivityResponse": {
+      "properties": {
+        "events": {
+          "items": {
+            "$ref": "#/definitions/opensea.ActivityEvent"
+          },
+          "type": "array"
+        },
+        "next_page_cursor": {
+          "type": "string"
+        },
+        "slug": {
+          "example": "boredapeyachtclub",
+          "type": "string"
+        },
+        "token_id": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "opensea.CategoriesResponse": {
+      "properties": {
+        "categories": {
+          "items": {
+            "$ref": "#/definitions/opensea.Category"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "opensea.Category": {
+      "properties": {
+        "children": {
+          "items": {
+            "$ref": "#/definitions/opensea.CategoryChild"
+          },
+          "type": "array"
+        },
+        "slug": {
+          "example": "collections",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "opensea.CategoryChild": {
+      "properties": {
+        "display_name": {
+          "example": "PFPs",
+          "type": "string"
+        },
+        "slug": {
+          "example": "pfps",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "opensea.Chain": {
+      "properties": {
+        "arch": {
+          "example": "EVM",
+          "type": "string"
+        },
+        "identifier": {
+          "example": "ethereum",
+          "type": "string"
+        },
+        "name": {
+          "example": "Ethereum",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "opensea.ChainsResponse": {
+      "properties": {
+        "chains": {
+          "items": {
+            "$ref": "#/definitions/opensea.Chain"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "opensea.ChartPoint": {
+      "properties": {
+        "currency": {
+          "example": "ETH",
+          "type": "string"
+        },
+        "time": {
+          "example": "2026-08-23T13:11:15.715Z",
+          "type": "string"
+        },
+        "usd": {
+          "example": 19182.64,
+          "type": "number"
+        },
+        "value": {
+          "example": 7.899,
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "opensea.ChartResponse": {
+      "properties": {
+        "metric": {
+          "example": "floor_price",
+          "type": "string"
+        },
+        "points": {
+          "items": {
+            "$ref": "#/definitions/opensea.ChartPoint"
+          },
+          "type": "array"
+        },
+        "slug": {
+          "example": "boredapeyachtclub",
+          "type": "string"
+        },
+        "timeframe": {
+          "example": "SEVEN_DAYS",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "opensea.Collection": {
+      "properties": {
+        "banner_image_url": {
+          "type": "string"
+        },
+        "category": {
+          "example": "PFPS",
+          "type": "string"
+        },
+        "chain": {
+          "example": "ethereum",
+          "type": "string"
+        },
+        "contract_address": {
+          "example": "0xbc4ca0eda7647a8ab7c2061c2e118a18a936f13d",
+          "type": "string"
+        },
+        "created_at": {
+          "example": "2021-04-22T23:14:24.000Z",
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "discord_url": {
+          "type": "string"
+        },
+        "external_url": {
+          "type": "string"
+        },
+        "floor_price": {
+          "$ref": "#/definitions/opensea.Price"
+        },
+        "id": {
+          "example": "46188685bcac4206ace63c9d017abbb7",
+          "type": "string"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "instagram_username": {
+          "type": "string"
+        },
+        "is_verified": {
+          "example": true,
+          "type": "boolean"
+        },
+        "name": {
+          "example": "Bored Ape Yacht Club",
+          "type": "string"
+        },
+        "slug": {
+          "example": "boredapeyachtclub",
+          "type": "string"
+        },
+        "stats": {
+          "$ref": "#/definitions/opensea.CollectionStats"
+        },
+        "top_offer": {
+          "$ref": "#/definitions/opensea.Price"
+        },
+        "twitter_username": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "opensea.CollectionHoldersResponse": {
+      "properties": {
+        "holders": {
+          "items": {
+            "$ref": "#/definitions/opensea.Holder"
+          },
+          "type": "array"
+        },
+        "next_page_cursor": {
+          "type": "string"
+        },
+        "slug": {
+          "example": "boredapeyachtclub",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "opensea.CollectionItemsResponse": {
+      "properties": {
+        "items": {
+          "items": {
+            "$ref": "#/definitions/opensea.Item"
+          },
+          "type": "array"
+        },
+        "next_page_cursor": {
+          "type": "string"
+        },
+        "slug": {
+          "example": "boredapeyachtclub",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "opensea.CollectionItemsShelfResponse": {
+      "properties": {
+        "items": {
+          "items": {
+            "$ref": "#/definitions/opensea.Item"
+          },
+          "type": "array"
+        },
+        "shelf": {
+          "example": "best_deals",
+          "type": "string"
+        },
+        "slug": {
+          "example": "boredapeyachtclub",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "opensea.CollectionOffersResponse": {
+      "properties": {
+        "next_page_cursor": {
+          "type": "string"
+        },
+        "offers": {
+          "items": {
+            "$ref": "#/definitions/opensea.OfferAggregate"
+          },
+          "type": "array"
+        },
+        "slug": {
+          "example": "boredapeyachtclub",
+          "type": "string"
+        },
+        "total_currency": {
+          "example": "WETH",
+          "type": "string"
+        },
+        "total_offers": {
+          "example": 314,
+          "type": "integer"
+        },
+        "total_value_token": {
+          "example": 55.0032,
+          "type": "number"
+        },
+        "total_value_usd": {
+          "example": 135216.02,
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "opensea.CollectionSearchResponse": {
+      "properties": {
+        "collections": {
+          "items": {
+            "$ref": "#/definitions/opensea.CollectionSummary"
+          },
+          "type": "array"
+        },
+        "query": {
+          "example": "ape",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "opensea.CollectionShelfResponse": {
+      "properties": {
+        "collections": {
+          "items": {
+            "$ref": "#/definitions/opensea.CollectionSummary"
+          },
+          "type": "array"
+        },
+        "next_page_cursor": {
+          "type": "string"
+        },
+        "shelf": {
+          "example": "top_movers",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "opensea.CollectionStats": {
+      "properties": {
+        "listed_item_count": {
+          "example": 298,
+          "type": "integer"
+        },
+        "one_day": {
+          "$ref": "#/definitions/opensea.WindowStats"
+        },
+        "one_hour": {
+          "$ref": "#/definitions/opensea.WindowStats"
+        },
+        "sales": {
+          "example": 57369,
+          "type": "integer"
+        },
+        "seven_days": {
+          "$ref": "#/definitions/opensea.WindowStats"
+        },
+        "thirty_days": {
+          "$ref": "#/definitions/opensea.WindowStats"
+        },
+        "total_supply": {
+          "example": 9998,
+          "type": "integer"
+        },
+        "unique_item_count": {
+          "example": 9998,
+          "type": "integer"
+        },
+        "volume_currency": {
+          "example": "ETH",
+          "type": "string"
+        },
+        "volume_native": {
+          "example": 1580610.96,
+          "type": "number"
+        },
+        "volume_usd": {
+          "example": 3756342321.66,
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "opensea.CollectionSummary": {
+      "properties": {
+        "category": {
+          "example": "PFPS",
+          "type": "string"
+        },
+        "chain": {
+          "example": "ethereum",
+          "type": "string"
+        },
+        "contract_address": {
+          "type": "string"
+        },
+        "floor_price": {
+          "$ref": "#/definitions/opensea.Price"
+        },
+        "id": {
+          "type": "string"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "is_verified": {
+          "type": "boolean"
+        },
+        "markets": {
+          "items": {
+            "$ref": "#/definitions/opensea.MarketListing"
+          },
+          "type": "array"
+        },
+        "name": {
+          "example": "Bored Ape Yacht Club",
+          "type": "string"
+        },
+        "slug": {
+          "example": "boredapeyachtclub",
+          "type": "string"
+        },
+        "stats": {
+          "$ref": "#/definitions/opensea.CollectionStats"
+        }
+      },
+      "type": "object"
+    },
+    "opensea.CollectionTopSalesResponse": {
+      "properties": {
+        "sales": {
+          "items": {
+            "$ref": "#/definitions/opensea.ActivityEvent"
+          },
+          "type": "array"
+        },
+        "slug": {
+          "example": "boredapeyachtclub",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "opensea.CollectionTrait": {
+      "properties": {
+        "comparison_operator": {
+          "type": "string"
+        },
+        "trait_type": {
+          "example": "Background",
+          "type": "string"
+        },
+        "values": {
+          "items": {
+            "$ref": "#/definitions/opensea.TraitValue"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "opensea.CollectionTraitOffersResponse": {
+      "properties": {
+        "next_page_cursor": {
+          "type": "string"
+        },
+        "offers": {
+          "items": {
+            "$ref": "#/definitions/opensea.TraitOfferAggregate"
+          },
+          "type": "array"
+        },
+        "slug": {
+          "example": "boredapeyachtclub",
+          "type": "string"
+        },
+        "total_currency": {
+          "example": "WETH",
+          "type": "string"
+        },
+        "total_offers": {
+          "example": 6,
+          "type": "integer"
+        },
+        "total_value_token": {
+          "example": 96.13,
+          "type": "number"
+        },
+        "total_value_usd": {
+          "example": 96.13,
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "opensea.CollectionTraitsResponse": {
+      "properties": {
+        "next_page_cursor": {
+          "type": "string"
+        },
+        "slug": {
+          "example": "boredapeyachtclub",
+          "type": "string"
+        },
+        "traits": {
+          "items": {
+            "$ref": "#/definitions/opensea.CollectionTrait"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "opensea.CollectionsResponse": {
+      "properties": {
+        "collections": {
+          "items": {
+            "$ref": "#/definitions/opensea.CollectionSummary"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "opensea.DepthLevel": {
+      "properties": {
+        "price": {
+          "$ref": "#/definitions/opensea.Price"
+        },
+        "quantity": {
+          "example": 2,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "opensea.DepthResponse": {
+      "properties": {
+        "chain": {
+          "type": "string"
+        },
+        "contract_address": {
+          "type": "string"
+        },
+        "listings": {
+          "items": {
+            "$ref": "#/definitions/opensea.DepthLevel"
+          },
+          "type": "array"
+        },
+        "offers": {
+          "items": {
+            "$ref": "#/definitions/opensea.DepthLevel"
+          },
+          "type": "array"
+        },
+        "slug": {
+          "example": "boredapeyachtclub",
+          "type": "string"
+        },
+        "token_id": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "opensea.Drop": {
+      "properties": {
+        "chain": {
+          "example": "base",
+          "type": "string"
+        },
+        "collection": {
+          "$ref": "#/definitions/opensea.CollectionSummary"
+        },
+        "contract_address": {
+          "type": "string"
+        },
+        "type": {
+          "example": "Erc721SeaDropV1",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "opensea.DropsResponse": {
+      "properties": {
+        "drops": {
+          "items": {
+            "$ref": "#/definitions/opensea.Drop"
+          },
+          "type": "array"
+        },
+        "next_page_cursor": {
+          "type": "string"
+        },
+        "type": {
+          "example": "UPCOMING",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "opensea.Holder": {
+      "properties": {
+        "account": {
+          "$ref": "#/definitions/opensea.Account"
+        },
+        "quantity": {
+          "example": 143,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "opensea.Item": {
+      "properties": {
+        "best_listing": {
+          "$ref": "#/definitions/opensea.Price"
+        },
+        "best_offer": {
+          "$ref": "#/definitions/opensea.Price"
+        },
+        "chain": {
+          "example": "ethereum",
+          "type": "string"
+        },
+        "collection_name": {
+          "example": "Bored Ape Yacht Club",
+          "type": "string"
+        },
+        "collection_slug": {
+          "example": "boredapeyachtclub",
+          "type": "string"
+        },
+        "contract_address": {
+          "type": "string"
+        },
+        "created_at": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "is_fungible": {
+          "type": "boolean"
+        },
+        "last_sale": {
+          "$ref": "#/definitions/opensea.Price"
+        },
+        "last_sale_at": {
+          "type": "string"
+        },
+        "marketplace": {
+          "example": "opensea",
+          "type": "string"
+        },
+        "name": {
+          "example": "#1",
+          "type": "string"
+        },
+        "owner": {
+          "$ref": "#/definitions/opensea.Account"
+        },
+        "rarity_rank": {
+          "example": 1204,
+          "type": "integer"
+        },
+        "token_id": {
+          "example": "1",
+          "type": "string"
+        },
+        "traits": {
+          "items": {
+            "$ref": "#/definitions/opensea.Trait"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "opensea.ItemOrdersResponse": {
+      "properties": {
+        "chain": {
+          "example": "ethereum",
+          "type": "string"
+        },
+        "contract_address": {
+          "example": "0xbc4ca0eda7647a8ab7c2061c2e118a18a936f13d",
+          "type": "string"
+        },
+        "next_page_cursor": {
+          "type": "string"
+        },
+        "orders": {
+          "items": {
+            "$ref": "#/definitions/opensea.Order"
+          },
+          "type": "array"
+        },
+        "token_id": {
+          "example": "1",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "opensea.ItemOwner": {
+      "properties": {
+        "account": {
+          "$ref": "#/definitions/opensea.Account"
+        },
+        "quantity": {
+          "example": "1",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "opensea.ItemOwnersResponse": {
+      "properties": {
+        "chain": {
+          "example": "ethereum",
+          "type": "string"
+        },
+        "contract_address": {
+          "type": "string"
+        },
+        "has_more": {
+          "type": "boolean"
+        },
+        "next_page_cursor": {
+          "type": "string"
+        },
+        "owners": {
+          "items": {
+            "$ref": "#/definitions/opensea.ItemOwner"
+          },
+          "type": "array"
+        },
+        "token_id": {
+          "example": "1",
+          "type": "string"
+        },
+        "total_owners": {
+          "example": 1,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "opensea.ItemSearchResponse": {
+      "properties": {
+        "items": {
+          "items": {
+            "$ref": "#/definitions/opensea.Item"
+          },
+          "type": "array"
+        },
+        "query": {
+          "example": "gold",
+          "type": "string"
+        },
+        "slug": {
+          "example": "boredapeyachtclub",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "opensea.MarketListing": {
+      "properties": {
+        "listed_item_count": {
+          "example": 190,
+          "type": "integer"
+        },
+        "marketplace": {
+          "example": "opensea",
+          "type": "string"
+        },
+        "name": {
+          "example": "OpenSea",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "opensea.OfferAggregate": {
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "price": {
+          "$ref": "#/definitions/opensea.Price"
+        },
+        "total_offers": {
+          "example": 1,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "opensea.Order": {
+      "properties": {
+        "end_time": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "maker": {
+          "$ref": "#/definitions/opensea.Account"
+        },
+        "marketplace": {
+          "example": "opensea",
+          "type": "string"
+        },
+        "price": {
+          "$ref": "#/definitions/opensea.Price"
+        },
+        "quantity": {
+          "example": "1",
+          "type": "string"
+        },
+        "start_time": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "opensea.Price": {
+      "properties": {
+        "amount": {
+          "example": 7.85,
+          "type": "number"
+        },
+        "chain": {
+          "example": "ethereum",
+          "type": "string"
+        },
+        "contract_address": {
+          "example": "0x0000000000000000000000000000000000000000",
+          "type": "string"
+        },
+        "currency": {
+          "example": "ETH",
+          "type": "string"
+        },
+        "usd": {
+          "example": 19295.3,
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "opensea.Profile": {
+      "properties": {
+        "address": {
+          "example": "0xd8da6bf26964af9d7eed9e03e53415d37aa96045",
+          "type": "string"
+        },
+        "banner_image_url": {
+          "type": "string"
+        },
+        "display_name": {
+          "example": "vitalik.eth",
+          "type": "string"
+        },
+        "external_url": {
+          "type": "string"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "is_verified": {
+          "type": "boolean"
+        },
+        "kind": {
+          "example": "WALLET",
+          "type": "string"
+        },
+        "twitter_username": {
+          "type": "string"
+        },
+        "username": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "opensea.ProfileCollection": {
+      "properties": {
+        "collection": {
+          "$ref": "#/definitions/opensea.CollectionSummary"
+        },
+        "item_count": {
+          "example": 1,
+          "type": "integer"
+        },
+        "total_quantity": {
+          "example": 1,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "opensea.ProfileCollectionsResponse": {
+      "properties": {
+        "address": {
+          "type": "string"
+        },
+        "collections": {
+          "items": {
+            "$ref": "#/definitions/opensea.ProfileCollection"
+          },
+          "type": "array"
+        },
+        "next_page_cursor": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "opensea.ProfileItemsResponse": {
+      "properties": {
+        "address": {
+          "example": "0xd8da6bf26964af9d7eed9e03e53415d37aa96045",
+          "type": "string"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/definitions/opensea.Item"
+          },
+          "type": "array"
+        },
+        "next_page_cursor": {
+          "type": "string"
+        },
+        "total_items": {
+          "example": 3441,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "opensea.RankedCollection": {
+      "properties": {
+        "collection": {
+          "$ref": "#/definitions/opensea.CollectionSummary"
+        },
+        "score": {
+          "example": "28.3713030851",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "opensea.RankingsResponse": {
+      "properties": {
+        "collections": {
+          "items": {
+            "$ref": "#/definitions/opensea.RankedCollection"
+          },
+          "type": "array"
+        },
+        "next_page_cursor": {
+          "type": "string"
+        },
+        "ranking": {
+          "example": "TRENDING",
+          "type": "string"
+        },
+        "timeframe": {
+          "example": "ONE_DAY",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "opensea.SocialProofResponse": {
+      "properties": {
+        "notable_collectors": {
+          "items": {
+            "$ref": "#/definitions/opensea.Account"
+          },
+          "type": "array"
+        },
+        "slug": {
+          "example": "boredapeyachtclub",
+          "type": "string"
+        },
+        "social_count": {
+          "example": 5605,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "opensea.Trait": {
+      "properties": {
+        "trait_type": {
+          "example": "Background",
+          "type": "string"
+        },
+        "value": {
+          "example": "Orange",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "opensea.TraitOfferAggregate": {
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "price": {
+          "$ref": "#/definitions/opensea.Price"
+        },
+        "total_offers": {
+          "example": 1,
+          "type": "integer"
+        },
+        "trait_type": {
+          "example": "Fur",
+          "type": "string"
+        },
+        "trait_value": {
+          "example": "Solid Gold",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "opensea.TraitValue": {
+      "properties": {
+        "count": {
+          "example": 1170,
+          "type": "integer"
+        },
+        "value": {
+          "example": "Gray",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "opensea.WindowStats": {
+      "properties": {
+        "floor_price_change": {
+          "example": 0.0065,
+          "type": "number"
+        },
+        "sales": {
+          "example": 42,
+          "type": "integer"
+        },
+        "volume_native": {
+          "example": 318.4,
+          "type": "number"
+        },
+        "volume_usd": {
+          "example": 782344.1,
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "opensea.activityResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/opensea.ActivityResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "opensea.categoriesResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/opensea.CategoriesResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "opensea.chainsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/opensea.ChainsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "opensea.chartResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/opensea.ChartResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "opensea.collectionHoldersResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/opensea.CollectionHoldersResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "opensea.collectionItemsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/opensea.CollectionItemsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "opensea.collectionOffersResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/opensea.CollectionOffersResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "opensea.collectionResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/opensea.Collection"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "opensea.collectionSearchResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/opensea.CollectionSearchResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "opensea.collectionShelfResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/opensea.CollectionShelfResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "opensea.collectionTopSalesResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/opensea.CollectionTopSalesResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "opensea.collectionTraitOffersResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/opensea.CollectionTraitOffersResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "opensea.collectionTraitsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/opensea.CollectionTraitsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "opensea.collectionsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/opensea.CollectionsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "opensea.depthResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/opensea.DepthResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "opensea.dropsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/opensea.DropsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "opensea.itemOrdersResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/opensea.ItemOrdersResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "opensea.itemOwnersResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/opensea.ItemOwnersResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "opensea.itemResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/opensea.Item"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "opensea.itemSearchResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/opensea.ItemSearchResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "opensea.itemsShelfResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/opensea.CollectionItemsShelfResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "opensea.profileCollectionsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/opensea.ProfileCollectionsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "opensea.profileItemsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/opensea.ProfileItemsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "opensea.profileResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/opensea.Profile"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "opensea.rankingsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/opensea.RankingsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "opensea.socialProofResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/opensea.SocialProofResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "host": "api.crawlora.net",
+  "info": {
+    "contact": {
+      "email": "support@crawlora.net",
+      "name": "API Support",
+      "url": "https://crawlora.net"
+    },
+    "description": "Crawlora is a hosted web-data and SERP API: call documented REST endpoints and get normalized JSON instead of HTML to parse — across search/SERP, maps and local, e-commerce, app stores, social, media and finance. One API key; Crawlora runs the proxy rotation, headless browsers and parsing behind the scenes. Billed pay-on-success: charged only on a successful 2xx response, 1-10 credits per call, with a free tier of 2,000 credits per month and no card. A hosted MCP server (mcp.crawlora.net/mcp) exposes the same catalog as agent tools. Search endpoints accept `q` as a universal alias for whichever search-term parameter they document (`query`, `term`, `keyword`, or Amazon's `k`), so one parameter name works across the whole catalog; an explicitly supplied documented name always wins.",
+    "license": {
+      "name": "Crawlora Terms of Service",
+      "url": "https://crawlora.net/terms"
+    },
+    "termsOfService": "https://crawlora.net/terms",
+    "title": "Crawlora API",
+    "version": "1.2",
+    "x-logo": {
+      "altText": "Crawlora",
+      "backgroundColor": "#FFFFFF",
+      "url": "https://raw.githubusercontent.com/Crawlora-org/crawlora-mcp/main/assets/logo-400x400.png"
+    }
+  },
+  "paths": {
+    "/opensea/activity": {
+      "get": {
+        "description": "Returns the live cross-collection activity feed — every sale, listing, offer, transfer, and mint OpenSea indexes, newest first, with the collection each event belongs to. Filter with `event_types` for a marketplace-wide trade tape.",
+        "operationId": "opensea-activity",
+        "parameters": [
+          {
+            "default": 20,
+            "description": "Events per page, 1-100",
+            "in": "query",
+            "name": "limit",
+            "type": "integer"
+          },
+          {
+            "description": "Opaque pagination cursor from a previous next_page_cursor",
+            "in": "query",
+            "name": "cursor",
+            "type": "string"
+          },
+          {
+            "description": "Comma-separated event types",
+            "enum": [
+              "SALE",
+              "LISTING",
+              "OFFER",
+              "TRANSFER",
+              "MINT",
+              "COLLECTION_OFFER",
+              "TRAIT_OFFER"
+            ],
+            "in": "query",
+            "name": "event_types",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/opensea.activityResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List marketplace-wide OpenSea activity",
+        "tags": [
+          "opensea"
+        ]
+      }
+    },
+    "/opensea/categories": {
+      "get": {
+        "description": "Returns OpenSea's category taxonomy as top-level groups and their child categories, with display names. The child slugs are the canonical category identifiers used across the marketplace.",
+        "operationId": "opensea-categories",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/opensea.categoriesResponseDoc"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List OpenSea's browse categories",
+        "tags": [
+          "opensea"
+        ]
+      }
+    },
+    "/opensea/chains": {
+      "get": {
+        "description": "Returns every blockchain OpenSea indexes, with its identifier, display name, and architecture. The identifiers are the accepted values for the `chain` path parameter on the item endpoints.",
+        "operationId": "opensea-chains",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/opensea.chainsResponseDoc"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List the chains OpenSea indexes",
+        "tags": [
+          "opensea"
+        ]
+      }
+    },
+    "/opensea/collection/{slug}": {
+      "get": {
+        "description": "Returns public marketplace metadata and trading statistics for one NFT collection: name, description, imagery, verification flag, contract address and chain, social links, current floor price and top collection offer, plus lifetime and rolling one-hour/one-day/seven-day/thirty-day sales, volume, and floor-price change. Delisted and blacklisted collections return 404 rather than an empty payload.",
+        "operationId": "opensea-collection",
+        "parameters": [
+          {
+            "description": "OpenSea collection slug",
+            "in": "path",
+            "name": "slug",
+            "required": true,
+            "type": "string",
+            "x-example": "boredapeyachtclub"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/opensea.collectionResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get an OpenSea collection",
+        "tags": [
+          "opensea"
+        ]
+      }
+    },
+    "/opensea/collection/{slug}/activity": {
+      "get": {
+        "description": "Returns a cursor-paginated feed of marketplace events for a collection — sales, listings, offers, transfers, mints, and collection/trait offers — with the counterparties, price, marketplace, and transaction hash. Filter with `event_types` to narrow the feed, for example `event_types=SALE` for a sales-only history.",
+        "operationId": "opensea-collection-activity",
+        "parameters": [
+          {
+            "description": "OpenSea collection slug",
+            "in": "path",
+            "name": "slug",
+            "required": true,
+            "type": "string",
+            "x-example": "boredapeyachtclub"
+          },
+          {
+            "default": 20,
+            "description": "Events per page, 1-100",
+            "in": "query",
+            "name": "limit",
+            "type": "integer"
+          },
+          {
+            "description": "Opaque pagination cursor from a previous next_page_cursor",
+            "in": "query",
+            "name": "cursor",
+            "type": "string"
+          },
+          {
+            "description": "Comma-separated event types",
+            "enum": [
+              "SALE",
+              "LISTING",
+              "OFFER",
+              "TRANSFER",
+              "MINT",
+              "COLLECTION_OFFER",
+              "TRAIT_OFFER"
+            ],
+            "in": "query",
+            "name": "event_types",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/opensea.activityResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List an OpenSea collection's marketplace activity",
+        "tags": [
+          "opensea"
+        ]
+      }
+    },
+    "/opensea/collection/{slug}/best-deals": {
+      "get": {
+        "description": "Returns the listed items OpenSea surfaces as the best value in a collection, judged against each item's rarity and the collection floor. This is the curated \"best deals\" shelf from the collection page, not a generic price sort.",
+        "operationId": "opensea-collection-best-deals",
+        "parameters": [
+          {
+            "description": "OpenSea collection slug",
+            "in": "path",
+            "name": "slug",
+            "required": true,
+            "type": "string",
+            "x-example": "boredapeyachtclub"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/opensea.itemsShelfResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List an OpenSea collection's best-value listings",
+        "tags": [
+          "opensea"
+        ]
+      }
+    },
+    "/opensea/collection/{slug}/chart": {
+      "get": {
+        "description": "Returns a time series for a collection — either its floor price or its traded volume — over the requested window, with each sample in both the settlement token and USD. Use `metric=floor_price` for the floor line and `metric=volume` for the volume bars.",
+        "operationId": "opensea-collection-chart",
+        "parameters": [
+          {
+            "description": "OpenSea collection slug",
+            "in": "path",
+            "name": "slug",
+            "required": true,
+            "type": "string",
+            "x-example": "boredapeyachtclub"
+          },
+          {
+            "default": "floor_price",
+            "description": "Series to return",
+            "enum": [
+              "floor_price",
+              "volume"
+            ],
+            "in": "query",
+            "name": "metric",
+            "type": "string"
+          },
+          {
+            "default": "SEVEN_DAYS",
+            "description": "Window",
+            "enum": [
+              "ONE_HOUR",
+              "ONE_DAY",
+              "SEVEN_DAYS",
+              "THIRTY_DAYS",
+              "ALL_TIME"
+            ],
+            "in": "query",
+            "name": "timeframe",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/opensea.chartResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get an OpenSea collection's price or volume history",
+        "tags": [
+          "opensea"
+        ]
+      }
+    },
+    "/opensea/collection/{slug}/depth": {
+      "get": {
+        "description": "Returns the full bid/ask ladder for a collection: resting listings and offers grouped into price levels with the quantity available at each. This is the depth chart behind OpenSea's own collection page, and it is the fastest way to see how thin or deep the book is above the floor.",
+        "operationId": "opensea-collection-depth",
+        "parameters": [
+          {
+            "description": "OpenSea collection slug",
+            "in": "path",
+            "name": "slug",
+            "required": true,
+            "type": "string",
+            "x-example": "boredapeyachtclub"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/opensea.depthResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get an OpenSea collection's order book",
+        "tags": [
+          "opensea"
+        ]
+      }
+    },
+    "/opensea/collection/{slug}/holders": {
+      "get": {
+        "description": "Returns a cursor-paginated leaderboard of wallets holding items in the collection, ranked by quantity held, with each holder's address and display name where OpenSea publishes one.",
+        "operationId": "opensea-collection-holders",
+        "parameters": [
+          {
+            "description": "OpenSea collection slug",
+            "in": "path",
+            "name": "slug",
+            "required": true,
+            "type": "string",
+            "x-example": "boredapeyachtclub"
+          },
+          {
+            "default": 20,
+            "description": "Holders per page, 1-100",
+            "in": "query",
+            "name": "limit",
+            "type": "integer"
+          },
+          {
+            "description": "Opaque pagination cursor from a previous next_page_cursor",
+            "in": "query",
+            "name": "cursor",
+            "type": "string"
+          },
+          {
+            "default": "DESC",
+            "description": "Sort direction by quantity held",
+            "enum": [
+              "ASC",
+              "DESC"
+            ],
+            "in": "query",
+            "name": "sort_direction",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/opensea.collectionHoldersResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List an OpenSea collection's holders",
+        "tags": [
+          "opensea"
+        ]
+      }
+    },
+    "/opensea/collection/{slug}/items": {
+      "get": {
+        "description": "Returns a cursor-paginated page of NFTs in a collection with their traits, rarity rank, current owner, best standing listing, and last sale price. Pass `cursor` from `next_page_cursor` to page forward. Narrow the result set with `listed_only`, `traits`, a `min_price`/`max_price` band, or a `min_rarity`/`max_rarity` rank band — the filters combine, so `traits=Fur:Solid Gold&listed_only=true` returns only buyable Solid Gold apes.",
+        "operationId": "opensea-collection-items",
+        "parameters": [
+          {
+            "description": "OpenSea collection slug",
+            "in": "path",
+            "name": "slug",
+            "required": true,
+            "type": "string",
+            "x-example": "boredapeyachtclub"
+          },
+          {
+            "default": 20,
+            "description": "Items per page, 1-100",
+            "in": "query",
+            "name": "limit",
+            "type": "integer"
+          },
+          {
+            "description": "Opaque pagination cursor from a previous next_page_cursor",
+            "in": "query",
+            "name": "cursor",
+            "type": "string"
+          },
+          {
+            "default": "PRICE",
+            "description": "Sort field",
+            "enum": [
+              "PRICE",
+              "LAST_SALE_DATE",
+              "RARITY",
+              "CREATED_DATE"
+            ],
+            "in": "query",
+            "name": "sort_by",
+            "type": "string"
+          },
+          {
+            "default": "ASC",
+            "description": "Sort direction",
+            "enum": [
+              "ASC",
+              "DESC"
+            ],
+            "in": "query",
+            "name": "sort_direction",
+            "type": "string"
+          },
+          {
+            "description": "Only return items with a standing listing",
+            "in": "query",
+            "name": "listed_only",
+            "type": "boolean"
+          },
+          {
+            "description": "Comma-separated trait_type:value pairs",
+            "in": "query",
+            "name": "traits",
+            "type": "string",
+            "x-example": "Fur:Solid Gold,Eyes:Laser Eyes"
+          },
+          {
+            "description": "Minimum listing price in the collection's native token",
+            "in": "query",
+            "name": "min_price",
+            "type": "number"
+          },
+          {
+            "description": "Maximum listing price in the collection's native token",
+            "in": "query",
+            "name": "max_price",
+            "type": "number"
+          },
+          {
+            "description": "Minimum rarity rank (1 is rarest)",
+            "in": "query",
+            "name": "min_rarity",
+            "type": "integer"
+          },
+          {
+            "description": "Maximum rarity rank",
+            "in": "query",
+            "name": "max_rarity",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/opensea.collectionItemsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List items in an OpenSea collection",
+        "tags": [
+          "opensea"
+        ]
+      }
+    },
+    "/opensea/collection/{slug}/offers": {
+      "get": {
+        "description": "Returns the collection-wide offer book as price levels: how many standing offers sit at each price per item, plus the aggregate offer count and total value across the whole collection. Offers are sorted by price.",
+        "operationId": "opensea-collection-offers",
+        "parameters": [
+          {
+            "description": "OpenSea collection slug",
+            "in": "path",
+            "name": "slug",
+            "required": true,
+            "type": "string",
+            "x-example": "boredapeyachtclub"
+          },
+          {
+            "default": 20,
+            "description": "Price levels per page, 1-100",
+            "in": "query",
+            "name": "limit",
+            "type": "integer"
+          },
+          {
+            "description": "Opaque pagination cursor from a previous next_page_cursor",
+            "in": "query",
+            "name": "cursor",
+            "type": "string"
+          },
+          {
+            "default": "DESC",
+            "description": "Sort direction by offer price",
+            "enum": [
+              "ASC",
+              "DESC"
+            ],
+            "in": "query",
+            "name": "sort_direction",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/opensea.collectionOffersResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List an OpenSea collection's offer book",
+        "tags": [
+          "opensea"
+        ]
+      }
+    },
+    "/opensea/collection/{slug}/rarest-items": {
+      "get": {
+        "description": "Returns the rarest items in a collection that currently have a standing listing, each with its rarity rank, traits, and asking price. Unlike the trait endpoints, this shelf is scoped to what is actually buyable right now.",
+        "operationId": "opensea-collection-rarest-items",
+        "parameters": [
+          {
+            "description": "OpenSea collection slug",
+            "in": "path",
+            "name": "slug",
+            "required": true,
+            "type": "string",
+            "x-example": "boredapeyachtclub"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/opensea.itemsShelfResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List an OpenSea collection's rarest listed items",
+        "tags": [
+          "opensea"
+        ]
+      }
+    },
+    "/opensea/collection/{slug}/search-items": {
+      "get": {
+        "description": "Runs a keyword search scoped to one collection — matching on item name and trait values — and returns the hits with rarity rank and best standing listing. Narrower than `/opensea/collection/{slug}/items`, which lists everything.",
+        "operationId": "opensea-collection-search-items",
+        "parameters": [
+          {
+            "description": "OpenSea collection slug",
+            "in": "path",
+            "name": "slug",
+            "required": true,
+            "type": "string",
+            "x-example": "boredapeyachtclub"
+          },
+          {
+            "description": "Search keyword",
+            "in": "query",
+            "name": "query",
+            "required": true,
+            "type": "string",
+            "x-example": "gold"
+          },
+          {
+            "default": 20,
+            "description": "Results per page, 1-100",
+            "in": "query",
+            "name": "limit",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/opensea.itemSearchResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Search items inside an OpenSea collection",
+        "tags": [
+          "opensea"
+        ]
+      }
+    },
+    "/opensea/collection/{slug}/social-proof": {
+      "get": {
+        "description": "Returns how many accounts follow or watch a collection, plus the notable collectors OpenSea highlights for it. Useful as a demand signal alongside the trading stats.",
+        "operationId": "opensea-collection-social-proof",
+        "parameters": [
+          {
+            "description": "OpenSea collection slug",
+            "in": "path",
+            "name": "slug",
+            "required": true,
+            "type": "string",
+            "x-example": "boredapeyachtclub"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/opensea.socialProofResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get an OpenSea collection's social following",
+        "tags": [
+          "opensea"
+        ]
+      }
+    },
+    "/opensea/collection/{slug}/top-sales": {
+      "get": {
+        "description": "Returns the highest-value sales ever recorded for a collection, with the buyer, seller, price, and transaction hash for each. Unlike `/opensea/collection/{slug}/activity?event_types=SALE`, which is a reverse-chronological feed, this is ranked by sale price.",
+        "operationId": "opensea-collection-top-sales",
+        "parameters": [
+          {
+            "description": "OpenSea collection slug",
+            "in": "path",
+            "name": "slug",
+            "required": true,
+            "type": "string",
+            "x-example": "boredapeyachtclub"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/opensea.collectionTopSalesResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List an OpenSea collection's highest-value sales",
+        "tags": [
+          "opensea"
+        ]
+      }
+    },
+    "/opensea/collection/{slug}/trait-offers": {
+      "get": {
+        "description": "Returns standing offers scoped to a specific trait value rather than the whole collection, as price levels with the trait type and value attached. Useful for pricing rare-trait items against the collection floor.",
+        "operationId": "opensea-collection-trait-offers",
+        "parameters": [
+          {
+            "description": "OpenSea collection slug",
+            "in": "path",
+            "name": "slug",
+            "required": true,
+            "type": "string",
+            "x-example": "boredapeyachtclub"
+          },
+          {
+            "default": 20,
+            "description": "Price levels per page, 1-100",
+            "in": "query",
+            "name": "limit",
+            "type": "integer"
+          },
+          {
+            "description": "Opaque pagination cursor from a previous next_page_cursor",
+            "in": "query",
+            "name": "cursor",
+            "type": "string"
+          },
+          {
+            "default": "DESC",
+            "description": "Sort direction by offer price",
+            "enum": [
+              "ASC",
+              "DESC"
+            ],
+            "in": "query",
+            "name": "sort_direction",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/opensea.collectionTraitOffersResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List an OpenSea collection's trait offer book",
+        "tags": [
+          "opensea"
+        ]
+      }
+    },
+    "/opensea/collection/{slug}/traits": {
+      "get": {
+        "description": "Returns a cursor-paginated page of the collection's trait types and the values each takes, with per-value item counts where OpenSea publishes them. Numeric traits carry a comparison operator.",
+        "operationId": "opensea-collection-traits",
+        "parameters": [
+          {
+            "description": "OpenSea collection slug",
+            "in": "path",
+            "name": "slug",
+            "required": true,
+            "type": "string",
+            "x-example": "boredapeyachtclub"
+          },
+          {
+            "default": 20,
+            "description": "Trait types per page, 1-100",
+            "in": "query",
+            "name": "limit",
+            "type": "integer"
+          },
+          {
+            "description": "Opaque pagination cursor from a previous next_page_cursor",
+            "in": "query",
+            "name": "cursor",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/opensea.collectionTraitsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List an OpenSea collection's traits",
+        "tags": [
+          "opensea"
+        ]
+      }
+    },
+    "/opensea/collections": {
+      "get": {
+        "description": "Resolves up to 50 collections in a single call from a comma-separated `slugs` list, returning each one's floor price, verification flag, headline stats, and per-marketplace listed-item counts. Use this instead of calling `/opensea/collection/{slug}` in a loop — it costs one upstream request regardless of how many slugs you pass. The `markets` array shows how many items are listed on OpenSea versus other marketplaces for the same collection.",
+        "operationId": "opensea-collections",
+        "parameters": [
+          {
+            "description": "Comma-separated collection slugs, at most 50",
+            "in": "query",
+            "name": "slugs",
+            "required": true,
+            "type": "string",
+            "x-example": "boredapeyachtclub,azuki"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/opensea.collectionsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Look up several OpenSea collections at once",
+        "tags": [
+          "opensea"
+        ]
+      }
+    },
+    "/opensea/drops": {
+      "get": {
+        "description": "Returns the NFT drop calendar — either upcoming mints or recently minted drops — with each drop's contract, chain, and parent collection. Use `type=UPCOMING` to watch for launches and `type=RECENTLY_MINTED` for ones that just went live.",
+        "operationId": "opensea-drops",
+        "parameters": [
+          {
+            "default": "UPCOMING",
+            "description": "Calendar window",
+            "enum": [
+              "UPCOMING",
+              "RECENTLY_MINTED"
+            ],
+            "in": "query",
+            "name": "type",
+            "type": "string"
+          },
+          {
+            "default": 20,
+            "description": "Drops per page, 1-100",
+            "in": "query",
+            "name": "limit",
+            "type": "integer"
+          },
+          {
+            "description": "Opaque pagination cursor from a previous next_page_cursor",
+            "in": "query",
+            "name": "cursor",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/opensea.dropsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List the OpenSea drop calendar",
+        "tags": [
+          "opensea"
+        ]
+      }
+    },
+    "/opensea/item/{chain}/{contract_address}/{token_id}": {
+      "get": {
+        "description": "Returns one NFT addressed by chain, contract address, and token id, including its traits, rarity rank, current owner, parent collection, best standing listing, and best standing offer. Call `/opensea/chains` for the accepted `chain` values.",
+        "operationId": "opensea-item",
+        "parameters": [
+          {
+            "description": "Chain identifier from /opensea/chains",
+            "in": "path",
+            "name": "chain",
+            "required": true,
+            "type": "string",
+            "x-example": "ethereum"
+          },
+          {
+            "description": "NFT contract address",
+            "in": "path",
+            "name": "contract_address",
+            "required": true,
+            "type": "string",
+            "x-example": "0xbc4ca0eda7647a8ab7c2061c2e118a18a936f13d"
+          },
+          {
+            "description": "Token id within the contract",
+            "in": "path",
+            "name": "token_id",
+            "required": true,
+            "type": "string",
+            "x-example": "1"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/opensea.itemResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a single OpenSea NFT",
+        "tags": [
+          "opensea"
+        ]
+      }
+    },
+    "/opensea/item/{chain}/{contract_address}/{token_id}/activity": {
+      "get": {
+        "description": "Returns the marketplace event history for a single NFT — sales, listings, offers, transfers, and mints — with counterparties, price, and transaction hash. Filter with `event_types`, for example `event_types=SALE,TRANSFER` for an ownership trail.",
+        "operationId": "opensea-item-activity",
+        "parameters": [
+          {
+            "description": "Chain identifier from /opensea/chains",
+            "in": "path",
+            "name": "chain",
+            "required": true,
+            "type": "string",
+            "x-example": "ethereum"
+          },
+          {
+            "description": "NFT contract address",
+            "in": "path",
+            "name": "contract_address",
+            "required": true,
+            "type": "string",
+            "x-example": "0xbc4ca0eda7647a8ab7c2061c2e118a18a936f13d"
+          },
+          {
+            "description": "Token id within the contract",
+            "in": "path",
+            "name": "token_id",
+            "required": true,
+            "type": "string",
+            "x-example": "1"
+          },
+          {
+            "default": 20,
+            "description": "Events per page, 1-100",
+            "in": "query",
+            "name": "limit",
+            "type": "integer"
+          },
+          {
+            "description": "Opaque pagination cursor from a previous next_page_cursor",
+            "in": "query",
+            "name": "cursor",
+            "type": "string"
+          },
+          {
+            "description": "Comma-separated event types",
+            "enum": [
+              "SALE",
+              "LISTING",
+              "OFFER",
+              "TRANSFER",
+              "MINT",
+              "COLLECTION_OFFER",
+              "TRAIT_OFFER"
+            ],
+            "in": "query",
+            "name": "event_types",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/opensea.activityResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List one OpenSea NFT's event history",
+        "tags": [
+          "opensea"
+        ]
+      }
+    },
+    "/opensea/item/{chain}/{contract_address}/{token_id}/chart": {
+      "get": {
+        "description": "Returns every indexed sale of one NFT with its timestamp and price, in both the settlement token and USD — the price history behind the chart on an item page. An item that has never sold returns an empty `points` list. For collection-level sale history use `/opensea/collection/{slug}/activity?event_types=SALE`.",
+        "operationId": "opensea-item-chart",
+        "parameters": [
+          {
+            "description": "Chain identifier from /opensea/chains",
+            "in": "path",
+            "name": "chain",
+            "required": true,
+            "type": "string",
+            "x-example": "ethereum"
+          },
+          {
+            "description": "NFT contract address",
+            "in": "path",
+            "name": "contract_address",
+            "required": true,
+            "type": "string",
+            "x-example": "0xbc4ca0eda7647a8ab7c2061c2e118a18a936f13d"
+          },
+          {
+            "description": "Token id within the contract",
+            "in": "path",
+            "name": "token_id",
+            "required": true,
+            "type": "string",
+            "x-example": "2087"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/opensea.chartResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get an OpenSea NFT's sale-price history",
+        "tags": [
+          "opensea"
+        ]
+      }
+    },
+    "/opensea/item/{chain}/{contract_address}/{token_id}/depth": {
+      "get": {
+        "description": "Returns the bid/ask ladder for a single NFT: resting listings and offers grouped into price levels with the quantity at each. Useful for ERC-1155 items where many units trade at different prices.",
+        "operationId": "opensea-item-depth",
+        "parameters": [
+          {
+            "description": "Chain identifier from /opensea/chains",
+            "in": "path",
+            "name": "chain",
+            "required": true,
+            "type": "string",
+            "x-example": "ethereum"
+          },
+          {
+            "description": "NFT contract address",
+            "in": "path",
+            "name": "contract_address",
+            "required": true,
+            "type": "string",
+            "x-example": "0xbc4ca0eda7647a8ab7c2061c2e118a18a936f13d"
+          },
+          {
+            "description": "Token id within the contract",
+            "in": "path",
+            "name": "token_id",
+            "required": true,
+            "type": "string",
+            "x-example": "1"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/opensea.depthResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get an OpenSea NFT's order book",
+        "tags": [
+          "opensea"
+        ]
+      }
+    },
+    "/opensea/item/{chain}/{contract_address}/{token_id}/listings": {
+      "get": {
+        "description": "Returns every standing sell order for one NFT, with price, quantity, validity window, marketplace, and the maker's wallet. An item with no active listings returns an empty list rather than a 404.",
+        "operationId": "opensea-item-listings",
+        "parameters": [
+          {
+            "description": "Chain identifier from /opensea/chains",
+            "in": "path",
+            "name": "chain",
+            "required": true,
+            "type": "string",
+            "x-example": "ethereum"
+          },
+          {
+            "description": "NFT contract address",
+            "in": "path",
+            "name": "contract_address",
+            "required": true,
+            "type": "string",
+            "x-example": "0xbc4ca0eda7647a8ab7c2061c2e118a18a936f13d"
+          },
+          {
+            "description": "Token id within the contract",
+            "in": "path",
+            "name": "token_id",
+            "required": true,
+            "type": "string",
+            "x-example": "1"
+          },
+          {
+            "default": 20,
+            "description": "Listings per page, 1-100",
+            "in": "query",
+            "name": "limit",
+            "type": "integer"
+          },
+          {
+            "description": "Opaque pagination cursor from a previous next_page_cursor",
+            "in": "query",
+            "name": "cursor",
+            "type": "string"
+          },
+          {
+            "default": "ASC",
+            "description": "Sort direction by price",
+            "enum": [
+              "ASC",
+              "DESC"
+            ],
+            "in": "query",
+            "name": "sort_direction",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/opensea.itemOrdersResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List standing listings for an OpenSea NFT",
+        "tags": [
+          "opensea"
+        ]
+      }
+    },
+    "/opensea/item/{chain}/{contract_address}/{token_id}/offers": {
+      "get": {
+        "description": "Returns every standing bid on one NFT, with price, quantity, validity window, marketplace, and the maker's wallet. An item with no active offers returns an empty list rather than a 404.",
+        "operationId": "opensea-item-offers",
+        "parameters": [
+          {
+            "description": "Chain identifier from /opensea/chains",
+            "in": "path",
+            "name": "chain",
+            "required": true,
+            "type": "string",
+            "x-example": "ethereum"
+          },
+          {
+            "description": "NFT contract address",
+            "in": "path",
+            "name": "contract_address",
+            "required": true,
+            "type": "string",
+            "x-example": "0xbc4ca0eda7647a8ab7c2061c2e118a18a936f13d"
+          },
+          {
+            "description": "Token id within the contract",
+            "in": "path",
+            "name": "token_id",
+            "required": true,
+            "type": "string",
+            "x-example": "1"
+          },
+          {
+            "default": 20,
+            "description": "Offers per page, 1-100",
+            "in": "query",
+            "name": "limit",
+            "type": "integer"
+          },
+          {
+            "description": "Opaque pagination cursor from a previous next_page_cursor",
+            "in": "query",
+            "name": "cursor",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/opensea.itemOrdersResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List standing offers for an OpenSea NFT",
+        "tags": [
+          "opensea"
+        ]
+      }
+    },
+    "/opensea/item/{chain}/{contract_address}/{token_id}/owners": {
+      "get": {
+        "description": "Returns the wallets holding one NFT plus the total owner count. ERC-721 items resolve to a single owner; ERC-1155 items can have many, each with the quantity held.",
+        "operationId": "opensea-item-owners",
+        "parameters": [
+          {
+            "description": "Chain identifier from /opensea/chains",
+            "in": "path",
+            "name": "chain",
+            "required": true,
+            "type": "string",
+            "x-example": "ethereum"
+          },
+          {
+            "description": "NFT contract address",
+            "in": "path",
+            "name": "contract_address",
+            "required": true,
+            "type": "string",
+            "x-example": "0xbc4ca0eda7647a8ab7c2061c2e118a18a936f13d"
+          },
+          {
+            "description": "Token id within the contract",
+            "in": "path",
+            "name": "token_id",
+            "required": true,
+            "type": "string",
+            "x-example": "1"
+          },
+          {
+            "default": 20,
+            "description": "Owners per page, 1-100",
+            "in": "query",
+            "name": "limit",
+            "type": "integer"
+          },
+          {
+            "description": "Opaque pagination cursor from a previous next_page_cursor",
+            "in": "query",
+            "name": "cursor",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/opensea.itemOwnersResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List the owners of an OpenSea NFT",
+        "tags": [
+          "opensea"
+        ]
+      }
+    },
+    "/opensea/most-watched": {
+      "get": {
+        "description": "Returns the collections most added to watchlists on OpenSea, with their current floor price and headline stats. A demand signal that leads trading volume, since watchlisting precedes buying.",
+        "operationId": "opensea-most-watched",
+        "parameters": [
+          {
+            "default": 20,
+            "description": "Collections to return, 1-100",
+            "in": "query",
+            "name": "limit",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/opensea.collectionShelfResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List the most watchlisted OpenSea collections",
+        "tags": [
+          "opensea"
+        ]
+      }
+    },
+    "/opensea/profile/{identifier}": {
+      "get": {
+        "description": "Returns the public profile for a wallet, resolved from a wallet address, an ENS name, or an OpenSea username: display name, avatar and banner imagery, verification flag, and linked social handles. Wallet balances, portfolio value, and profit/loss are deliberately not exposed.",
+        "operationId": "opensea-profile",
+        "parameters": [
+          {
+            "description": "Wallet address, ENS name, or OpenSea username",
+            "in": "path",
+            "name": "identifier",
+            "required": true,
+            "type": "string",
+            "x-example": "vitalik.eth"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/opensea.profileResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a public OpenSea profile",
+        "tags": [
+          "opensea"
+        ]
+      }
+    },
+    "/opensea/profile/{identifier}/activity": {
+      "get": {
+        "description": "Returns a cursor-paginated feed of a wallet's NFT marketplace events — sales, listings, offers, transfers, and mints — with the counterparty, price, and collection for each. Accepts a wallet address, ENS name, or OpenSea username. Scoped to NFT events only; token transfers and swaps are not returned.",
+        "operationId": "opensea-profile-activity",
+        "parameters": [
+          {
+            "description": "Wallet address, ENS name, or OpenSea username",
+            "in": "path",
+            "name": "identifier",
+            "required": true,
+            "type": "string",
+            "x-example": "vitalik.eth"
+          },
+          {
+            "default": 20,
+            "description": "Events per page, 1-100",
+            "in": "query",
+            "name": "limit",
+            "type": "integer"
+          },
+          {
+            "description": "Opaque pagination cursor from a previous next_page_cursor",
+            "in": "query",
+            "name": "cursor",
+            "type": "string"
+          },
+          {
+            "description": "Comma-separated event types",
+            "enum": [
+              "SALE",
+              "LISTING",
+              "OFFER",
+              "TRANSFER",
+              "MINT",
+              "COLLECTION_OFFER",
+              "TRAIT_OFFER"
+            ],
+            "in": "query",
+            "name": "event_types",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/opensea.activityResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List a wallet's NFT marketplace activity",
+        "tags": [
+          "opensea"
+        ]
+      }
+    },
+    "/opensea/profile/{identifier}/collections": {
+      "get": {
+        "description": "Returns the collections a wallet holds items in, with how many items it holds in each and that collection's current floor price. Useful for valuing a wallet's holdings collection by collection.",
+        "operationId": "opensea-profile-collections",
+        "parameters": [
+          {
+            "description": "Wallet address, ENS name, or OpenSea username",
+            "in": "path",
+            "name": "identifier",
+            "required": true,
+            "type": "string",
+            "x-example": "vitalik.eth"
+          },
+          {
+            "default": 20,
+            "description": "Collections per page, 1-100",
+            "in": "query",
+            "name": "limit",
+            "type": "integer"
+          },
+          {
+            "description": "Opaque pagination cursor from a previous next_page_cursor",
+            "in": "query",
+            "name": "cursor",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/opensea.profileCollectionsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List the collections a wallet holds",
+        "tags": [
+          "opensea"
+        ]
+      }
+    },
+    "/opensea/profile/{identifier}/created": {
+      "get": {
+        "description": "Returns the collections a wallet created, as opposed to the ones it holds, each with its floor price and trading statistics. Use this to find a creator's full body of work from any one of their collections' contract deployer address.",
+        "operationId": "opensea-profile-created",
+        "parameters": [
+          {
+            "description": "Wallet address, ENS name, or OpenSea username",
+            "in": "path",
+            "name": "identifier",
+            "required": true,
+            "type": "string",
+            "x-example": "0xaba7161a7fb69c88e16ed9f455ce62b791ee4d03"
+          },
+          {
+            "default": 20,
+            "description": "Collections per page, 1-100",
+            "in": "query",
+            "name": "limit",
+            "type": "integer"
+          },
+          {
+            "description": "Opaque pagination cursor from a previous next_page_cursor",
+            "in": "query",
+            "name": "cursor",
+            "type": "string"
+          },
+          {
+            "default": "VOLUME",
+            "description": "Sort field",
+            "enum": [
+              "VOLUME",
+              "ONE_DAY_VOLUME",
+              "FLOOR_PRICE",
+              "SALES"
+            ],
+            "in": "query",
+            "name": "sort_by",
+            "type": "string"
+          },
+          {
+            "default": "DESC",
+            "description": "Sort direction",
+            "enum": [
+              "ASC",
+              "DESC"
+            ],
+            "in": "query",
+            "name": "sort_direction",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/opensea.profileCollectionsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List the collections a wallet created",
+        "tags": [
+          "opensea"
+        ]
+      }
+    },
+    "/opensea/profile/{identifier}/items": {
+      "get": {
+        "description": "Returns a cursor-paginated page of the NFTs held by a wallet, with each item's collection, rarity rank, and best standing listing. Accepts a wallet address, ENS name, or OpenSea username; a non-address identifier costs one extra resolution lookup.",
+        "operationId": "opensea-profile-items",
+        "parameters": [
+          {
+            "description": "Wallet address, ENS name, or OpenSea username",
+            "in": "path",
+            "name": "identifier",
+            "required": true,
+            "type": "string",
+            "x-example": "vitalik.eth"
+          },
+          {
+            "default": 20,
+            "description": "Items per page, 1-100",
+            "in": "query",
+            "name": "limit",
+            "type": "integer"
+          },
+          {
+            "description": "Opaque pagination cursor from a previous next_page_cursor",
+            "in": "query",
+            "name": "cursor",
+            "type": "string"
+          },
+          {
+            "default": "DESC",
+            "description": "Sort direction by received date",
+            "enum": [
+              "ASC",
+              "DESC"
+            ],
+            "in": "query",
+            "name": "sort_direction",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/opensea.profileItemsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List the NFTs a wallet holds",
+        "tags": [
+          "opensea"
+        ]
+      }
+    },
+    "/opensea/profile/{identifier}/search-items": {
+      "get": {
+        "description": "Runs a keyword search across a wallet's holdings, matching on item and collection name, and returns the hits with rarity rank and best standing listing. Narrower than `/opensea/profile/{identifier}/items`, which lists everything the wallet holds.",
+        "operationId": "opensea-profile-search-items",
+        "parameters": [
+          {
+            "description": "Wallet address, ENS name, or OpenSea username",
+            "in": "path",
+            "name": "identifier",
+            "required": true,
+            "type": "string",
+            "x-example": "vitalik.eth"
+          },
+          {
+            "description": "Search keyword",
+            "in": "query",
+            "name": "query",
+            "required": true,
+            "type": "string",
+            "x-example": "ape"
+          },
+          {
+            "default": 20,
+            "description": "Results per page, 1-100",
+            "in": "query",
+            "name": "limit",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/opensea.itemSearchResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Search the NFTs a wallet holds",
+        "tags": [
+          "opensea"
+        ]
+      }
+    },
+    "/opensea/rankings": {
+      "get": {
+        "description": "Returns the collections on one of OpenSea's ranking boards for a given window, each with its ranking score, floor price, and rolling stats. `TRENDING` ranks by recent momentum, `TOP` by absolute volume, and `NEW` surfaces recently launched collections.",
+        "operationId": "opensea-rankings",
+        "parameters": [
+          {
+            "default": "TRENDING",
+            "description": "Ranking board",
+            "enum": [
+              "TOP",
+              "TRENDING",
+              "NEW"
+            ],
+            "in": "query",
+            "name": "ranking",
+            "type": "string"
+          },
+          {
+            "default": "ONE_DAY",
+            "description": "Ranking window",
+            "enum": [
+              "ONE_HOUR",
+              "ONE_DAY",
+              "SEVEN_DAYS",
+              "THIRTY_DAYS",
+              "ALL_TIME"
+            ],
+            "in": "query",
+            "name": "timeframe",
+            "type": "string"
+          },
+          {
+            "default": 20,
+            "description": "Collections per page, 1-100",
+            "in": "query",
+            "name": "limit",
+            "type": "integer"
+          },
+          {
+            "description": "Opaque pagination cursor from a previous next_page_cursor",
+            "in": "query",
+            "name": "cursor",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/opensea.rankingsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List ranked OpenSea collections",
+        "tags": [
+          "opensea"
+        ]
+      }
+    },
+    "/opensea/search/collections": {
+      "get": {
+        "description": "Runs a keyword search across OpenSea collections and returns the matches with floor price, verification flag, and headline stats. Use this to resolve a human-readable name to the `slug` the other collection endpoints take.",
+        "operationId": "opensea-search-collections",
+        "parameters": [
+          {
+            "description": "Search keyword",
+            "in": "query",
+            "name": "query",
+            "required": true,
+            "type": "string",
+            "x-example": "ape"
+          },
+          {
+            "default": 20,
+            "description": "Results per page, 1-100",
+            "in": "query",
+            "name": "limit",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/opensea.collectionSearchResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Search OpenSea collections by keyword",
+        "tags": [
+          "opensea"
+        ]
+      }
+    },
+    "/opensea/top-movers": {
+      "get": {
+        "description": "Returns the collections with the largest recent floor-price and volume moves, each with its current floor and rolling one-hour and one-day stats. Complements `/opensea/rankings`, which ranks by score rather than by change.",
+        "operationId": "opensea-top-movers",
+        "parameters": [
+          {
+            "default": 20,
+            "description": "Collections to return, 1-100",
+            "in": "query",
+            "name": "limit",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/opensea.collectionShelfResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List the biggest movers on OpenSea",
+        "tags": [
+          "opensea"
+        ]
+      }
+    }
+  },
+  "schemes": [
+    "https"
+  ],
+  "securityDefinitions": {
+    "ApiKeyAuth": {
+      "in": "header",
+      "name": "x-api-key",
+      "type": "apiKey"
+    }
+  },
+  "swagger": "2.0",
+  "tags": [
+    {
+      "name": "opensea"
+    }
+  ]
+}

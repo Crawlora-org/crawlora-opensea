@@ -1,0 +1,2104 @@
+{
+  "platform": "opensea",
+  "operationCount": 36,
+  "operationIds": [
+    "opensea-activity",
+    "opensea-categories",
+    "opensea-chains",
+    "opensea-collection",
+    "opensea-collection-activity",
+    "opensea-collection-best-deals",
+    "opensea-collection-chart",
+    "opensea-collection-depth",
+    "opensea-collection-holders",
+    "opensea-collection-items",
+    "opensea-collection-offers",
+    "opensea-collection-rarest-items",
+    "opensea-collection-search-items",
+    "opensea-collection-social-proof",
+    "opensea-collection-top-sales",
+    "opensea-collection-trait-offers",
+    "opensea-collection-traits",
+    "opensea-collections",
+    "opensea-drops",
+    "opensea-item",
+    "opensea-item-activity",
+    "opensea-item-chart",
+    "opensea-item-depth",
+    "opensea-item-listings",
+    "opensea-item-offers",
+    "opensea-item-owners",
+    "opensea-most-watched",
+    "opensea-profile",
+    "opensea-profile-activity",
+    "opensea-profile-collections",
+    "opensea-profile-created",
+    "opensea-profile-items",
+    "opensea-profile-search-items",
+    "opensea-rankings",
+    "opensea-search-collections",
+    "opensea-top-movers"
+  ],
+  "methods": {
+    "activity": "opensea-activity",
+    "categories": "opensea-categories",
+    "chains": "opensea-chains",
+    "collection": "opensea-collection",
+    "collection_activity": "opensea-collection-activity",
+    "collection_best_deals": "opensea-collection-best-deals",
+    "collection_chart": "opensea-collection-chart",
+    "collection_depth": "opensea-collection-depth",
+    "collection_holders": "opensea-collection-holders",
+    "collection_items": "opensea-collection-items",
+    "collection_offers": "opensea-collection-offers",
+    "collection_rarest_items": "opensea-collection-rarest-items",
+    "collection_search_items": "opensea-collection-search-items",
+    "collection_social_proof": "opensea-collection-social-proof",
+    "collection_top_sales": "opensea-collection-top-sales",
+    "collection_trait_offers": "opensea-collection-trait-offers",
+    "collection_traits": "opensea-collection-traits",
+    "collections": "opensea-collections",
+    "drops": "opensea-drops",
+    "item": "opensea-item",
+    "item_activity": "opensea-item-activity",
+    "item_chart": "opensea-item-chart",
+    "item_depth": "opensea-item-depth",
+    "item_listings": "opensea-item-listings",
+    "item_offers": "opensea-item-offers",
+    "item_owners": "opensea-item-owners",
+    "most_watched": "opensea-most-watched",
+    "profile": "opensea-profile",
+    "profile_activity": "opensea-profile-activity",
+    "profile_collections": "opensea-profile-collections",
+    "profile_created": "opensea-profile-created",
+    "profile_items": "opensea-profile-items",
+    "profile_search_items": "opensea-profile-search-items",
+    "rankings": "opensea-rankings",
+    "search_collections": "opensea-search-collections",
+    "top_movers": "opensea-top-movers"
+  },
+  "operations": {
+    "opensea-activity": {
+      "id": "opensea-activity",
+      "method": "GET",
+      "path": "/opensea/activity",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "cursor",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "event_types",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "SALE",
+            "LISTING",
+            "OFFER",
+            "TRANSFER",
+            "MINT",
+            "COLLECTION_OFFER",
+            "TRAIT_OFFER"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "default": 20,
+          "description": "Events per page, 1-100",
+          "in": "query",
+          "name": "limit",
+          "type": "integer"
+        },
+        {
+          "description": "Opaque pagination cursor from a previous next_page_cursor",
+          "in": "query",
+          "name": "cursor",
+          "type": "string"
+        },
+        {
+          "description": "Comma-separated event types",
+          "enum": [
+            "SALE",
+            "LISTING",
+            "OFFER",
+            "TRANSFER",
+            "MINT",
+            "COLLECTION_OFFER",
+            "TRAIT_OFFER"
+          ],
+          "in": "query",
+          "name": "event_types",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "opensea-categories": {
+      "id": "opensea-categories",
+      "method": "GET",
+      "path": "/opensea/categories",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "opensea-chains": {
+      "id": "opensea-chains",
+      "method": "GET",
+      "path": "/opensea/chains",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "opensea-collection": {
+      "id": "opensea-collection",
+      "method": "GET",
+      "path": "/opensea/collection/{slug}",
+      "pathParams": [
+        "slug"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "OpenSea collection slug",
+          "in": "path",
+          "name": "slug",
+          "required": true,
+          "type": "string",
+          "x-example": "boredapeyachtclub"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "opensea-collection-activity": {
+      "id": "opensea-collection-activity",
+      "method": "GET",
+      "path": "/opensea/collection/{slug}/activity",
+      "pathParams": [
+        "slug"
+      ],
+      "queryParams": [
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "cursor",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "event_types",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "SALE",
+            "LISTING",
+            "OFFER",
+            "TRANSFER",
+            "MINT",
+            "COLLECTION_OFFER",
+            "TRAIT_OFFER"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "OpenSea collection slug",
+          "in": "path",
+          "name": "slug",
+          "required": true,
+          "type": "string",
+          "x-example": "boredapeyachtclub"
+        },
+        {
+          "default": 20,
+          "description": "Events per page, 1-100",
+          "in": "query",
+          "name": "limit",
+          "type": "integer"
+        },
+        {
+          "description": "Opaque pagination cursor from a previous next_page_cursor",
+          "in": "query",
+          "name": "cursor",
+          "type": "string"
+        },
+        {
+          "description": "Comma-separated event types",
+          "enum": [
+            "SALE",
+            "LISTING",
+            "OFFER",
+            "TRANSFER",
+            "MINT",
+            "COLLECTION_OFFER",
+            "TRAIT_OFFER"
+          ],
+          "in": "query",
+          "name": "event_types",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "opensea-collection-best-deals": {
+      "id": "opensea-collection-best-deals",
+      "method": "GET",
+      "path": "/opensea/collection/{slug}/best-deals",
+      "pathParams": [
+        "slug"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "OpenSea collection slug",
+          "in": "path",
+          "name": "slug",
+          "required": true,
+          "type": "string",
+          "x-example": "boredapeyachtclub"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "opensea-collection-chart": {
+      "id": "opensea-collection-chart",
+      "method": "GET",
+      "path": "/opensea/collection/{slug}/chart",
+      "pathParams": [
+        "slug"
+      ],
+      "queryParams": [
+        {
+          "name": "metric",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "floor_price",
+            "volume"
+          ]
+        },
+        {
+          "name": "timeframe",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "ONE_HOUR",
+            "ONE_DAY",
+            "SEVEN_DAYS",
+            "THIRTY_DAYS",
+            "ALL_TIME"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "OpenSea collection slug",
+          "in": "path",
+          "name": "slug",
+          "required": true,
+          "type": "string",
+          "x-example": "boredapeyachtclub"
+        },
+        {
+          "default": "floor_price",
+          "description": "Series to return",
+          "enum": [
+            "floor_price",
+            "volume"
+          ],
+          "in": "query",
+          "name": "metric",
+          "type": "string"
+        },
+        {
+          "default": "SEVEN_DAYS",
+          "description": "Window",
+          "enum": [
+            "ONE_HOUR",
+            "ONE_DAY",
+            "SEVEN_DAYS",
+            "THIRTY_DAYS",
+            "ALL_TIME"
+          ],
+          "in": "query",
+          "name": "timeframe",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "opensea-collection-depth": {
+      "id": "opensea-collection-depth",
+      "method": "GET",
+      "path": "/opensea/collection/{slug}/depth",
+      "pathParams": [
+        "slug"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "OpenSea collection slug",
+          "in": "path",
+          "name": "slug",
+          "required": true,
+          "type": "string",
+          "x-example": "boredapeyachtclub"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "opensea-collection-holders": {
+      "id": "opensea-collection-holders",
+      "method": "GET",
+      "path": "/opensea/collection/{slug}/holders",
+      "pathParams": [
+        "slug"
+      ],
+      "queryParams": [
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "cursor",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "sort_direction",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "ASC",
+            "DESC"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "OpenSea collection slug",
+          "in": "path",
+          "name": "slug",
+          "required": true,
+          "type": "string",
+          "x-example": "boredapeyachtclub"
+        },
+        {
+          "default": 20,
+          "description": "Holders per page, 1-100",
+          "in": "query",
+          "name": "limit",
+          "type": "integer"
+        },
+        {
+          "description": "Opaque pagination cursor from a previous next_page_cursor",
+          "in": "query",
+          "name": "cursor",
+          "type": "string"
+        },
+        {
+          "default": "DESC",
+          "description": "Sort direction by quantity held",
+          "enum": [
+            "ASC",
+            "DESC"
+          ],
+          "in": "query",
+          "name": "sort_direction",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "opensea-collection-items": {
+      "id": "opensea-collection-items",
+      "method": "GET",
+      "path": "/opensea/collection/{slug}/items",
+      "pathParams": [
+        "slug"
+      ],
+      "queryParams": [
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "cursor",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "sort_by",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "PRICE",
+            "LAST_SALE_DATE",
+            "RARITY",
+            "CREATED_DATE"
+          ]
+        },
+        {
+          "name": "sort_direction",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "ASC",
+            "DESC"
+          ]
+        },
+        {
+          "name": "listed_only",
+          "in": "query",
+          "type": "boolean"
+        },
+        {
+          "name": "traits",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "min_price",
+          "in": "query",
+          "type": "number"
+        },
+        {
+          "name": "max_price",
+          "in": "query",
+          "type": "number"
+        },
+        {
+          "name": "min_rarity",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "max_rarity",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "OpenSea collection slug",
+          "in": "path",
+          "name": "slug",
+          "required": true,
+          "type": "string",
+          "x-example": "boredapeyachtclub"
+        },
+        {
+          "default": 20,
+          "description": "Items per page, 1-100",
+          "in": "query",
+          "name": "limit",
+          "type": "integer"
+        },
+        {
+          "description": "Opaque pagination cursor from a previous next_page_cursor",
+          "in": "query",
+          "name": "cursor",
+          "type": "string"
+        },
+        {
+          "default": "PRICE",
+          "description": "Sort field",
+          "enum": [
+            "PRICE",
+            "LAST_SALE_DATE",
+            "RARITY",
+            "CREATED_DATE"
+          ],
+          "in": "query",
+          "name": "sort_by",
+          "type": "string"
+        },
+        {
+          "default": "ASC",
+          "description": "Sort direction",
+          "enum": [
+            "ASC",
+            "DESC"
+          ],
+          "in": "query",
+          "name": "sort_direction",
+          "type": "string"
+        },
+        {
+          "description": "Only return items with a standing listing",
+          "in": "query",
+          "name": "listed_only",
+          "type": "boolean"
+        },
+        {
+          "description": "Comma-separated trait_type:value pairs",
+          "in": "query",
+          "name": "traits",
+          "type": "string",
+          "x-example": "Fur:Solid Gold,Eyes:Laser Eyes"
+        },
+        {
+          "description": "Minimum listing price in the collection's native token",
+          "in": "query",
+          "name": "min_price",
+          "type": "number"
+        },
+        {
+          "description": "Maximum listing price in the collection's native token",
+          "in": "query",
+          "name": "max_price",
+          "type": "number"
+        },
+        {
+          "description": "Minimum rarity rank (1 is rarest)",
+          "in": "query",
+          "name": "min_rarity",
+          "type": "integer"
+        },
+        {
+          "description": "Maximum rarity rank",
+          "in": "query",
+          "name": "max_rarity",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "opensea-collection-offers": {
+      "id": "opensea-collection-offers",
+      "method": "GET",
+      "path": "/opensea/collection/{slug}/offers",
+      "pathParams": [
+        "slug"
+      ],
+      "queryParams": [
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "cursor",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "sort_direction",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "ASC",
+            "DESC"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "OpenSea collection slug",
+          "in": "path",
+          "name": "slug",
+          "required": true,
+          "type": "string",
+          "x-example": "boredapeyachtclub"
+        },
+        {
+          "default": 20,
+          "description": "Price levels per page, 1-100",
+          "in": "query",
+          "name": "limit",
+          "type": "integer"
+        },
+        {
+          "description": "Opaque pagination cursor from a previous next_page_cursor",
+          "in": "query",
+          "name": "cursor",
+          "type": "string"
+        },
+        {
+          "default": "DESC",
+          "description": "Sort direction by offer price",
+          "enum": [
+            "ASC",
+            "DESC"
+          ],
+          "in": "query",
+          "name": "sort_direction",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "opensea-collection-rarest-items": {
+      "id": "opensea-collection-rarest-items",
+      "method": "GET",
+      "path": "/opensea/collection/{slug}/rarest-items",
+      "pathParams": [
+        "slug"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "OpenSea collection slug",
+          "in": "path",
+          "name": "slug",
+          "required": true,
+          "type": "string",
+          "x-example": "boredapeyachtclub"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "opensea-collection-search-items": {
+      "id": "opensea-collection-search-items",
+      "method": "GET",
+      "path": "/opensea/collection/{slug}/search-items",
+      "pathParams": [
+        "slug"
+      ],
+      "queryParams": [
+        {
+          "name": "query",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "OpenSea collection slug",
+          "in": "path",
+          "name": "slug",
+          "required": true,
+          "type": "string",
+          "x-example": "boredapeyachtclub"
+        },
+        {
+          "description": "Search keyword",
+          "in": "query",
+          "name": "query",
+          "required": true,
+          "type": "string",
+          "x-example": "gold"
+        },
+        {
+          "default": 20,
+          "description": "Results per page, 1-100",
+          "in": "query",
+          "name": "limit",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "opensea-collection-social-proof": {
+      "id": "opensea-collection-social-proof",
+      "method": "GET",
+      "path": "/opensea/collection/{slug}/social-proof",
+      "pathParams": [
+        "slug"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "OpenSea collection slug",
+          "in": "path",
+          "name": "slug",
+          "required": true,
+          "type": "string",
+          "x-example": "boredapeyachtclub"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "opensea-collection-top-sales": {
+      "id": "opensea-collection-top-sales",
+      "method": "GET",
+      "path": "/opensea/collection/{slug}/top-sales",
+      "pathParams": [
+        "slug"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "OpenSea collection slug",
+          "in": "path",
+          "name": "slug",
+          "required": true,
+          "type": "string",
+          "x-example": "boredapeyachtclub"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "opensea-collection-trait-offers": {
+      "id": "opensea-collection-trait-offers",
+      "method": "GET",
+      "path": "/opensea/collection/{slug}/trait-offers",
+      "pathParams": [
+        "slug"
+      ],
+      "queryParams": [
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "cursor",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "sort_direction",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "ASC",
+            "DESC"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "OpenSea collection slug",
+          "in": "path",
+          "name": "slug",
+          "required": true,
+          "type": "string",
+          "x-example": "boredapeyachtclub"
+        },
+        {
+          "default": 20,
+          "description": "Price levels per page, 1-100",
+          "in": "query",
+          "name": "limit",
+          "type": "integer"
+        },
+        {
+          "description": "Opaque pagination cursor from a previous next_page_cursor",
+          "in": "query",
+          "name": "cursor",
+          "type": "string"
+        },
+        {
+          "default": "DESC",
+          "description": "Sort direction by offer price",
+          "enum": [
+            "ASC",
+            "DESC"
+          ],
+          "in": "query",
+          "name": "sort_direction",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "opensea-collection-traits": {
+      "id": "opensea-collection-traits",
+      "method": "GET",
+      "path": "/opensea/collection/{slug}/traits",
+      "pathParams": [
+        "slug"
+      ],
+      "queryParams": [
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "cursor",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "OpenSea collection slug",
+          "in": "path",
+          "name": "slug",
+          "required": true,
+          "type": "string",
+          "x-example": "boredapeyachtclub"
+        },
+        {
+          "default": 20,
+          "description": "Trait types per page, 1-100",
+          "in": "query",
+          "name": "limit",
+          "type": "integer"
+        },
+        {
+          "description": "Opaque pagination cursor from a previous next_page_cursor",
+          "in": "query",
+          "name": "cursor",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "opensea-collections": {
+      "id": "opensea-collections",
+      "method": "GET",
+      "path": "/opensea/collections",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "slugs",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Comma-separated collection slugs, at most 50",
+          "in": "query",
+          "name": "slugs",
+          "required": true,
+          "type": "string",
+          "x-example": "boredapeyachtclub,azuki"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "opensea-drops": {
+      "id": "opensea-drops",
+      "method": "GET",
+      "path": "/opensea/drops",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "type",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "UPCOMING",
+            "RECENTLY_MINTED"
+          ]
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "cursor",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "default": "UPCOMING",
+          "description": "Calendar window",
+          "enum": [
+            "UPCOMING",
+            "RECENTLY_MINTED"
+          ],
+          "in": "query",
+          "name": "type",
+          "type": "string"
+        },
+        {
+          "default": 20,
+          "description": "Drops per page, 1-100",
+          "in": "query",
+          "name": "limit",
+          "type": "integer"
+        },
+        {
+          "description": "Opaque pagination cursor from a previous next_page_cursor",
+          "in": "query",
+          "name": "cursor",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "opensea-item": {
+      "id": "opensea-item",
+      "method": "GET",
+      "path": "/opensea/item/{chain}/{contract_address}/{token_id}",
+      "pathParams": [
+        "chain",
+        "contract_address",
+        "token_id"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Chain identifier from /opensea/chains",
+          "in": "path",
+          "name": "chain",
+          "required": true,
+          "type": "string",
+          "x-example": "ethereum"
+        },
+        {
+          "description": "NFT contract address",
+          "in": "path",
+          "name": "contract_address",
+          "required": true,
+          "type": "string",
+          "x-example": "0xbc4ca0eda7647a8ab7c2061c2e118a18a936f13d"
+        },
+        {
+          "description": "Token id within the contract",
+          "in": "path",
+          "name": "token_id",
+          "required": true,
+          "type": "string",
+          "x-example": "1"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "opensea-item-activity": {
+      "id": "opensea-item-activity",
+      "method": "GET",
+      "path": "/opensea/item/{chain}/{contract_address}/{token_id}/activity",
+      "pathParams": [
+        "chain",
+        "contract_address",
+        "token_id"
+      ],
+      "queryParams": [
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "cursor",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "event_types",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "SALE",
+            "LISTING",
+            "OFFER",
+            "TRANSFER",
+            "MINT",
+            "COLLECTION_OFFER",
+            "TRAIT_OFFER"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Chain identifier from /opensea/chains",
+          "in": "path",
+          "name": "chain",
+          "required": true,
+          "type": "string",
+          "x-example": "ethereum"
+        },
+        {
+          "description": "NFT contract address",
+          "in": "path",
+          "name": "contract_address",
+          "required": true,
+          "type": "string",
+          "x-example": "0xbc4ca0eda7647a8ab7c2061c2e118a18a936f13d"
+        },
+        {
+          "description": "Token id within the contract",
+          "in": "path",
+          "name": "token_id",
+          "required": true,
+          "type": "string",
+          "x-example": "1"
+        },
+        {
+          "default": 20,
+          "description": "Events per page, 1-100",
+          "in": "query",
+          "name": "limit",
+          "type": "integer"
+        },
+        {
+          "description": "Opaque pagination cursor from a previous next_page_cursor",
+          "in": "query",
+          "name": "cursor",
+          "type": "string"
+        },
+        {
+          "description": "Comma-separated event types",
+          "enum": [
+            "SALE",
+            "LISTING",
+            "OFFER",
+            "TRANSFER",
+            "MINT",
+            "COLLECTION_OFFER",
+            "TRAIT_OFFER"
+          ],
+          "in": "query",
+          "name": "event_types",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "opensea-item-chart": {
+      "id": "opensea-item-chart",
+      "method": "GET",
+      "path": "/opensea/item/{chain}/{contract_address}/{token_id}/chart",
+      "pathParams": [
+        "chain",
+        "contract_address",
+        "token_id"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Chain identifier from /opensea/chains",
+          "in": "path",
+          "name": "chain",
+          "required": true,
+          "type": "string",
+          "x-example": "ethereum"
+        },
+        {
+          "description": "NFT contract address",
+          "in": "path",
+          "name": "contract_address",
+          "required": true,
+          "type": "string",
+          "x-example": "0xbc4ca0eda7647a8ab7c2061c2e118a18a936f13d"
+        },
+        {
+          "description": "Token id within the contract",
+          "in": "path",
+          "name": "token_id",
+          "required": true,
+          "type": "string",
+          "x-example": "2087"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "opensea-item-depth": {
+      "id": "opensea-item-depth",
+      "method": "GET",
+      "path": "/opensea/item/{chain}/{contract_address}/{token_id}/depth",
+      "pathParams": [
+        "chain",
+        "contract_address",
+        "token_id"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Chain identifier from /opensea/chains",
+          "in": "path",
+          "name": "chain",
+          "required": true,
+          "type": "string",
+          "x-example": "ethereum"
+        },
+        {
+          "description": "NFT contract address",
+          "in": "path",
+          "name": "contract_address",
+          "required": true,
+          "type": "string",
+          "x-example": "0xbc4ca0eda7647a8ab7c2061c2e118a18a936f13d"
+        },
+        {
+          "description": "Token id within the contract",
+          "in": "path",
+          "name": "token_id",
+          "required": true,
+          "type": "string",
+          "x-example": "1"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "opensea-item-listings": {
+      "id": "opensea-item-listings",
+      "method": "GET",
+      "path": "/opensea/item/{chain}/{contract_address}/{token_id}/listings",
+      "pathParams": [
+        "chain",
+        "contract_address",
+        "token_id"
+      ],
+      "queryParams": [
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "cursor",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "sort_direction",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "ASC",
+            "DESC"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Chain identifier from /opensea/chains",
+          "in": "path",
+          "name": "chain",
+          "required": true,
+          "type": "string",
+          "x-example": "ethereum"
+        },
+        {
+          "description": "NFT contract address",
+          "in": "path",
+          "name": "contract_address",
+          "required": true,
+          "type": "string",
+          "x-example": "0xbc4ca0eda7647a8ab7c2061c2e118a18a936f13d"
+        },
+        {
+          "description": "Token id within the contract",
+          "in": "path",
+          "name": "token_id",
+          "required": true,
+          "type": "string",
+          "x-example": "1"
+        },
+        {
+          "default": 20,
+          "description": "Listings per page, 1-100",
+          "in": "query",
+          "name": "limit",
+          "type": "integer"
+        },
+        {
+          "description": "Opaque pagination cursor from a previous next_page_cursor",
+          "in": "query",
+          "name": "cursor",
+          "type": "string"
+        },
+        {
+          "default": "ASC",
+          "description": "Sort direction by price",
+          "enum": [
+            "ASC",
+            "DESC"
+          ],
+          "in": "query",
+          "name": "sort_direction",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "opensea-item-offers": {
+      "id": "opensea-item-offers",
+      "method": "GET",
+      "path": "/opensea/item/{chain}/{contract_address}/{token_id}/offers",
+      "pathParams": [
+        "chain",
+        "contract_address",
+        "token_id"
+      ],
+      "queryParams": [
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "cursor",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Chain identifier from /opensea/chains",
+          "in": "path",
+          "name": "chain",
+          "required": true,
+          "type": "string",
+          "x-example": "ethereum"
+        },
+        {
+          "description": "NFT contract address",
+          "in": "path",
+          "name": "contract_address",
+          "required": true,
+          "type": "string",
+          "x-example": "0xbc4ca0eda7647a8ab7c2061c2e118a18a936f13d"
+        },
+        {
+          "description": "Token id within the contract",
+          "in": "path",
+          "name": "token_id",
+          "required": true,
+          "type": "string",
+          "x-example": "1"
+        },
+        {
+          "default": 20,
+          "description": "Offers per page, 1-100",
+          "in": "query",
+          "name": "limit",
+          "type": "integer"
+        },
+        {
+          "description": "Opaque pagination cursor from a previous next_page_cursor",
+          "in": "query",
+          "name": "cursor",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "opensea-item-owners": {
+      "id": "opensea-item-owners",
+      "method": "GET",
+      "path": "/opensea/item/{chain}/{contract_address}/{token_id}/owners",
+      "pathParams": [
+        "chain",
+        "contract_address",
+        "token_id"
+      ],
+      "queryParams": [
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "cursor",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Chain identifier from /opensea/chains",
+          "in": "path",
+          "name": "chain",
+          "required": true,
+          "type": "string",
+          "x-example": "ethereum"
+        },
+        {
+          "description": "NFT contract address",
+          "in": "path",
+          "name": "contract_address",
+          "required": true,
+          "type": "string",
+          "x-example": "0xbc4ca0eda7647a8ab7c2061c2e118a18a936f13d"
+        },
+        {
+          "description": "Token id within the contract",
+          "in": "path",
+          "name": "token_id",
+          "required": true,
+          "type": "string",
+          "x-example": "1"
+        },
+        {
+          "default": 20,
+          "description": "Owners per page, 1-100",
+          "in": "query",
+          "name": "limit",
+          "type": "integer"
+        },
+        {
+          "description": "Opaque pagination cursor from a previous next_page_cursor",
+          "in": "query",
+          "name": "cursor",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "opensea-most-watched": {
+      "id": "opensea-most-watched",
+      "method": "GET",
+      "path": "/opensea/most-watched",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "default": 20,
+          "description": "Collections to return, 1-100",
+          "in": "query",
+          "name": "limit",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "opensea-profile": {
+      "id": "opensea-profile",
+      "method": "GET",
+      "path": "/opensea/profile/{identifier}",
+      "pathParams": [
+        "identifier"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Wallet address, ENS name, or OpenSea username",
+          "in": "path",
+          "name": "identifier",
+          "required": true,
+          "type": "string",
+          "x-example": "vitalik.eth"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "opensea-profile-activity": {
+      "id": "opensea-profile-activity",
+      "method": "GET",
+      "path": "/opensea/profile/{identifier}/activity",
+      "pathParams": [
+        "identifier"
+      ],
+      "queryParams": [
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "cursor",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "event_types",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "SALE",
+            "LISTING",
+            "OFFER",
+            "TRANSFER",
+            "MINT",
+            "COLLECTION_OFFER",
+            "TRAIT_OFFER"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Wallet address, ENS name, or OpenSea username",
+          "in": "path",
+          "name": "identifier",
+          "required": true,
+          "type": "string",
+          "x-example": "vitalik.eth"
+        },
+        {
+          "default": 20,
+          "description": "Events per page, 1-100",
+          "in": "query",
+          "name": "limit",
+          "type": "integer"
+        },
+        {
+          "description": "Opaque pagination cursor from a previous next_page_cursor",
+          "in": "query",
+          "name": "cursor",
+          "type": "string"
+        },
+        {
+          "description": "Comma-separated event types",
+          "enum": [
+            "SALE",
+            "LISTING",
+            "OFFER",
+            "TRANSFER",
+            "MINT",
+            "COLLECTION_OFFER",
+            "TRAIT_OFFER"
+          ],
+          "in": "query",
+          "name": "event_types",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "opensea-profile-collections": {
+      "id": "opensea-profile-collections",
+      "method": "GET",
+      "path": "/opensea/profile/{identifier}/collections",
+      "pathParams": [
+        "identifier"
+      ],
+      "queryParams": [
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "cursor",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Wallet address, ENS name, or OpenSea username",
+          "in": "path",
+          "name": "identifier",
+          "required": true,
+          "type": "string",
+          "x-example": "vitalik.eth"
+        },
+        {
+          "default": 20,
+          "description": "Collections per page, 1-100",
+          "in": "query",
+          "name": "limit",
+          "type": "integer"
+        },
+        {
+          "description": "Opaque pagination cursor from a previous next_page_cursor",
+          "in": "query",
+          "name": "cursor",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "opensea-profile-created": {
+      "id": "opensea-profile-created",
+      "method": "GET",
+      "path": "/opensea/profile/{identifier}/created",
+      "pathParams": [
+        "identifier"
+      ],
+      "queryParams": [
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "cursor",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "sort_by",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "VOLUME",
+            "ONE_DAY_VOLUME",
+            "FLOOR_PRICE",
+            "SALES"
+          ]
+        },
+        {
+          "name": "sort_direction",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "ASC",
+            "DESC"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Wallet address, ENS name, or OpenSea username",
+          "in": "path",
+          "name": "identifier",
+          "required": true,
+          "type": "string",
+          "x-example": "0xaba7161a7fb69c88e16ed9f455ce62b791ee4d03"
+        },
+        {
+          "default": 20,
+          "description": "Collections per page, 1-100",
+          "in": "query",
+          "name": "limit",
+          "type": "integer"
+        },
+        {
+          "description": "Opaque pagination cursor from a previous next_page_cursor",
+          "in": "query",
+          "name": "cursor",
+          "type": "string"
+        },
+        {
+          "default": "VOLUME",
+          "description": "Sort field",
+          "enum": [
+            "VOLUME",
+            "ONE_DAY_VOLUME",
+            "FLOOR_PRICE",
+            "SALES"
+          ],
+          "in": "query",
+          "name": "sort_by",
+          "type": "string"
+        },
+        {
+          "default": "DESC",
+          "description": "Sort direction",
+          "enum": [
+            "ASC",
+            "DESC"
+          ],
+          "in": "query",
+          "name": "sort_direction",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "opensea-profile-items": {
+      "id": "opensea-profile-items",
+      "method": "GET",
+      "path": "/opensea/profile/{identifier}/items",
+      "pathParams": [
+        "identifier"
+      ],
+      "queryParams": [
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "cursor",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "sort_direction",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "ASC",
+            "DESC"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Wallet address, ENS name, or OpenSea username",
+          "in": "path",
+          "name": "identifier",
+          "required": true,
+          "type": "string",
+          "x-example": "vitalik.eth"
+        },
+        {
+          "default": 20,
+          "description": "Items per page, 1-100",
+          "in": "query",
+          "name": "limit",
+          "type": "integer"
+        },
+        {
+          "description": "Opaque pagination cursor from a previous next_page_cursor",
+          "in": "query",
+          "name": "cursor",
+          "type": "string"
+        },
+        {
+          "default": "DESC",
+          "description": "Sort direction by received date",
+          "enum": [
+            "ASC",
+            "DESC"
+          ],
+          "in": "query",
+          "name": "sort_direction",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "opensea-profile-search-items": {
+      "id": "opensea-profile-search-items",
+      "method": "GET",
+      "path": "/opensea/profile/{identifier}/search-items",
+      "pathParams": [
+        "identifier"
+      ],
+      "queryParams": [
+        {
+          "name": "query",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Wallet address, ENS name, or OpenSea username",
+          "in": "path",
+          "name": "identifier",
+          "required": true,
+          "type": "string",
+          "x-example": "vitalik.eth"
+        },
+        {
+          "description": "Search keyword",
+          "in": "query",
+          "name": "query",
+          "required": true,
+          "type": "string",
+          "x-example": "ape"
+        },
+        {
+          "default": 20,
+          "description": "Results per page, 1-100",
+          "in": "query",
+          "name": "limit",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "opensea-rankings": {
+      "id": "opensea-rankings",
+      "method": "GET",
+      "path": "/opensea/rankings",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "ranking",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "TOP",
+            "TRENDING",
+            "NEW"
+          ]
+        },
+        {
+          "name": "timeframe",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "ONE_HOUR",
+            "ONE_DAY",
+            "SEVEN_DAYS",
+            "THIRTY_DAYS",
+            "ALL_TIME"
+          ]
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "cursor",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "default": "TRENDING",
+          "description": "Ranking board",
+          "enum": [
+            "TOP",
+            "TRENDING",
+            "NEW"
+          ],
+          "in": "query",
+          "name": "ranking",
+          "type": "string"
+        },
+        {
+          "default": "ONE_DAY",
+          "description": "Ranking window",
+          "enum": [
+            "ONE_HOUR",
+            "ONE_DAY",
+            "SEVEN_DAYS",
+            "THIRTY_DAYS",
+            "ALL_TIME"
+          ],
+          "in": "query",
+          "name": "timeframe",
+          "type": "string"
+        },
+        {
+          "default": 20,
+          "description": "Collections per page, 1-100",
+          "in": "query",
+          "name": "limit",
+          "type": "integer"
+        },
+        {
+          "description": "Opaque pagination cursor from a previous next_page_cursor",
+          "in": "query",
+          "name": "cursor",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "opensea-search-collections": {
+      "id": "opensea-search-collections",
+      "method": "GET",
+      "path": "/opensea/search/collections",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "query",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Search keyword",
+          "in": "query",
+          "name": "query",
+          "required": true,
+          "type": "string",
+          "x-example": "ape"
+        },
+        {
+          "default": 20,
+          "description": "Results per page, 1-100",
+          "in": "query",
+          "name": "limit",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "opensea-top-movers": {
+      "id": "opensea-top-movers",
+      "method": "GET",
+      "path": "/opensea/top-movers",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "default": 20,
+          "description": "Collections to return, 1-100",
+          "in": "query",
+          "name": "limit",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    }
+  }
+}
